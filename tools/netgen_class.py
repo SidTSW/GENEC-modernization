@@ -197,13 +197,17 @@ def convert_line_to_species(line,left_pos=14):
 
     return(species)
 
-def convert_line_to_Q(line,left_pos=15):
-    """Converts a line of text from the header into a species object.
-    """
+def convert_line_to_Q(line, left_pos=15):
+    """Converts a line of text from the header into a species object."""
 
-    Q = float(line[left_pos:].strip())
-    
-    return(Q)
+    value = line[left_pos:].strip()
+
+    try:
+        Q = float(value)
+    except:
+        Q = 0.0   # fallback for invalid values like '---', '+', etc.
+
+    return Q
 
 def convert_line_to_type(line,left_pos=15):
     """Converts a line of text from the header into a species object.

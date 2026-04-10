@@ -38,7 +38,24 @@ rates = all_reactions[0].rates
 
 fig,ax = plt.subplots(figsize=(10,8))
 
-ax.plot(T_grid,rates,lw=2,color='k',label='Rate as a function of T')
+import numpy as np
+
+clean_T = []
+clean_rates = []
+
+for t, r in zip(T_grid, rates):
+    try:
+        t_val = float(t)
+        r_val = float(r)
+        clean_T.append(t_val)
+        clean_rates.append(r_val)
+    except:
+        continue   # skip bad values like '#', '+', '---'
+
+T_grid = np.array(clean_T)
+rates = np.array(clean_rates)
+
+ax.plot(T_grid, rates, lw=2, color='k', label='Rate as a function of T')
 
 ax.minorticks_on()
 ax.tick_params(labelsize=12,direction='in')
